@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PYQ Odisha - Previous Year Questions for Odisha Board Students">
+    <meta name="theme-color" content="#2563eb">
+    <title>PYQ Odisha - Previous Year Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #f59e0b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .modal {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 20px 25px -5px var(--shadow);
+        }
+
+        .modal-content h2 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-content p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .modal-content input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .user-details {
+            text-align: left;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .user-phone {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .app-header h1 {
+            font-size: 28px;
+            margin-bottom: 0.25rem;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .search-container {
+            padding: 1rem;
+            background: white;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        #searchBar {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 24px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        #searchBar:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .screen {
+            display: none;
+            padding: 1rem;
+            min-height: calc(100vh - 250px);
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .class-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        .class-card:hover, .class-card:active {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .class-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .class-logo.placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .class-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .pyq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .pyq-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px var(--shadow);
+            position: relative;
+        }
+
+        .pyq-card:hover, .pyq-card:active {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .pyq-thumbnail {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .pyq-thumbnail.pdf-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .pyq-thumbnail.image-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .pyq-info {
+            padding: 0.75rem;
+        }
+
+        .pyq-subject {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 0.25rem;
+        }
+
+        .pyq-year {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--bg);
+            border-color: var(--primary);
+        }
+
+        .viewer-header {
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 2px 4px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .viewer-title {
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .viewer-container {
+            background: var(--bg);
+            min-height: calc(100vh - 150px);
+        }
+
+        .viewer-container iframe {
+            width: 100%;
+            height: calc(100vh - 150px);
+            border: none;
+        }
+
+        .image-viewer {
+            padding: 1rem;
+        }
+
+        .viewer-image {
+            width: 100%;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-light);
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-state-text {
+            font-size: 18px;
+        }
+
+        .admin-link {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+            transition: transform 0.3s;
+            z-index: 100;
+        }
+
+        .admin-link:hover {
+            transform: scale(1.1);
+        }
+
+        @media (min-width: 768px) {
+            .class-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .pyq-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .class-grid {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            
+            .pyq-grid {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <h2>Welcome to PYQ Odisha</h2>
+            <p>Please set up your profile</p>
+            <form id="profileForm">
+                <input type="text" id="userName" placeholder="Your Name" required>
+                <input type="tel" id="userPhone" placeholder="Phone Number (10 digits)" required pattern="[0-9]{10}">
+                <button type="submit" class="btn-primary">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app" style="display: none;">
+        <header class="app-header">
+            <div class="user-info" id="userInfo">
+                <div class="user-avatar">👤</div>
+                <div class="user-details">
+                    <div class="user-name" id="displayName"></div>
+                    <div class="user-phone" id="displayPhone"></div>
+                </div>
+            </div>
+            <h1>PYQ Odisha</h1>
+            <p class="subtitle">Previous Year Questions</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="searchBar" placeholder="🔍 Search by subject or year...">
+        </div>
+
+        <div id="homeScreen" class="screen active">
+            <h2 class="section-title">Select Your Class</h2>
+            <div class="class-grid" id="classGrid"></div>
+        </div>
+
+        <div id="pyqListScreen" class="screen">
+            <button class="back-btn" onclick="goBack()">← Back</button>
+            <h2 class="section-title" id="classTitle"></h2>
+            <div class="pyq-grid" id="pyqGrid"></div>
+        </div>
+
+        <div id="viewerScreen" class="screen">
+            <div class="viewer-header">
+                <button class="back-btn" onclick="closeViewer()">← Back</button>
+                <div class="viewer-title" id="viewerTitle"></div>
+            </div>
+            <div class="viewer-container" id="viewerContainer"></div>
+        </div>
+
+        <a href="admin.html" class="admin-link" title="Admin Panel">⚙️</a>
+    </div>
+
+    <script>
+        let pyqData = [];
+        let currentClass = null;
+
+        const defaultData = [
+            {
+                id: 1,
+                class: "Class 10",
+                classLogo: "https://via.placeholder.com/200x200/2563eb/ffffff?text=Class+10",
+                subject: "Mathematics",
+                year: "2024",
+                type: "pdf",
+                file: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+                uploadDate: new Date().toISOString()
+            },
+            {
+                id: 2,
+                class: "Class 10",
+                classLogo: "https://via.placeholder.com/200x200/2563eb/ffffff?text=Class+10",
+                subject: "Science",
+                year: "2023",
+                type: "pdf",
+                file: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+                uploadDate: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString()
+            },
+            {
+                id: 3,
+                class: "Class 10",
+                classLogo: "https://via.placeholder.com/200x200/2563eb/ffffff?text=Class+10",
+                subject: "English",
+                year: "2024",
+                type: "images",
+                files: [
+                    "https://via.placeholder.com/800x1200/10b981/ffffff?text=English+Page+1",
+                    "https://via.placeholder.com/800x1200/10b981/ffffff?text=English+Page+2"
+                ],
+                thumbnail: "https://via.placeholder.com/400x300/10b981/ffffff?text=English",
+                uploadDate: new Date().toISOString()
+            },
+            {
+                id: 4,
+                class: "Class 12",
+                classLogo: "https://via.placeholder.com/200x200/f59e0b/ffffff?text=Class+12",
+                subject: "Physics",
+                year: "2024",
+                type: "pdf",
+                file: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+                uploadDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+            },
+            {
+                id: 5,
+                class: "Class 12",
+                classLogo: "https://via.placeholder.com/200x200/f59e0b/ffffff?text=Class+12",
+                subject: "Chemistry",
+                year: "2023",
+                type: "pdf",
+                file: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+                uploadDate: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString()
+            },
+            {
+                id: 6,
+                class: "Class 12",
+                classLogo: "https://via.placeholder.com/200x200/f59e0b/ffffff?text=Class+12",
+                subject: "Biology",
+                year: "2024",
+                type: "images",
+                files: [
+                    "https://via.placeholder.com/800x1200/8b5cf6/ffffff?text=Biology+Q1",
+                    "https://via.placeholder.com/800x1200/8b5cf6/ffffff?text=Biology+Q2",
+                    "https://via.placeholder.com/800x1200/8b5cf6/ffffff?text=Biology+Q3"
+                ],
+                thumbnail: "https://via.placeholder.com/400x300/8b5cf6/ffffff?text=Biology",
+                uploadDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString()
+            }
+        ];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const profile = localStorage.getItem('userProfile');
+            
+            if (profile) {
+                const userData = JSON.parse(profile);
+                showApp(userData);
+            } else {
+                document.getElementById('profileModal').style.display = 'flex';
+            }
+            
+            loadPYQData();
+        });
+
+        document.getElementById('profileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('userName').value;
+            const phone = document.getElementById('userPhone').value;
+            
+            const userData = { name, phone };
+            localStorage.setItem('userProfile', JSON.stringify(userData));
+            
+            document.getElementById('profileModal').style.display = 'none';
+            showApp(userData);
+        });
+
+        function showApp(userData) {
+            document.getElementById('displayName').textContent = userData.name;
+            document.getElementById('displayPhone').textContent = userData.phone;
+            document.getElementById('app').style.display = 'block';
+        }
+
+        function loadPYQData() {
+            const stored = localStorage.getItem('pyqData');
+            if (stored) {
+                pyqData = JSON.parse(stored);
+            } else {
+                pyqData = defaultData;
+                localStorage.setItem('pyqData', JSON.stringify(pyqData));
+            }
+            displayClasses();
+        }
+
+        function displayClasses() {
+            const classGrid = document.getElementById('classGrid');
+            classGrid.innerHTML = '';
+            
+            const classes = [...new Set(pyqData.map(item => item.class))];
+            
+            if (classes.length === 0) {
+                classGrid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">📚</div>
+                        <div class="empty-state-text">No classes available yet</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            classes.forEach(className => {
+                const classItem = pyqData.find(item => item.class === className);
+                const card = document.createElement('div');
+                card.className = 'class-card';
+                card.onclick = () => openClass(className);
+                
+                const logoHtml = classItem.classLogo 
+                    ? `<img src="${classItem.classLogo}" alt="${className}" class="class-logo">`
+                    : `<div class="class-logo placeholder">${getClassEmoji(className)}</div>`;
+                
+                card.innerHTML = `
+                    ${logoHtml}
+                    <div class="class-name">${className}</div>
+                `;
+                
+                classGrid.appendChild(card);
+            });
+        }
+
+        function getClassEmoji(className) {
+            const num = className.match(/\d+/);
+            if (num) {
+                const n = parseInt(num[0]);
+                if (n <= 5) return '🎒';
+                if (n <= 8) return '📖';
+                if (n <= 10) return '📚';
+                return '🎓';
+            }
+            return '📚';
+        }
+
+        function openClass(className) {
+            currentClass = className;
+            document.getElementById('homeScreen').classList.remove('active');
+            document.getElementById('pyqListScreen').classList.add('active');
+            document.getElementById('classTitle').textContent = className;
+            displayPYQs(className);
+        }
+
+        function displayPYQs(className, searchQuery = '') {
+            const pyqGrid = document.getElementById('pyqGrid');
+            pyqGrid.innerHTML = '';
+            
+            let filteredPYQs = pyqData.filter(item => item.class === className);
+            
+            if (searchQuery) {
+                filteredPYQs = filteredPYQs.filter(item => 
+                    item.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    item.year.toLowerCase().includes(searchQuery.toLowerCase())
+                );
+            }
+            
+            if (filteredPYQs.length === 0) {
+                pyqGrid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">📄</div>
+                        <div class="empty-state-text">
+                            ${searchQuery ? 'No results found' : 'No PYQs available'}
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredPYQs.forEach(pyq => {
+                const card = document.createElement('div');
+                card.className = 'pyq-card';
+                card.onclick = () => openViewer(pyq);
+                
+                const isNew = isRecentUpload(pyq.uploadDate);
+                const newBadge = isNew ? '<div class="new-badge">NEW</div>' : '';
+                
+                let thumbnailHtml;
+                if (pyq.type === 'pdf') {
+                    thumbnailHtml = '<div class="pyq-thumbnail pdf-icon">📄</div>';
+                } else if (pyq.thumbnail) {
+                    thumbnailHtml = `<img src="${pyq.thumbnail}" alt="${pyq.subject}" class="pyq-thumbnail">`;
+                } else {
+                    thumbnailHtml = '<div class="pyq-thumbnail image-icon">🖼️</div>';
+                }
+                
+                card.innerHTML = `
+                    ${newBadge}
+                    ${thumbnailHtml}
+                    <div class="pyq-info">
+                        <div class="pyq-subject">${pyq.subject}</div>
+                        <div class="pyq-year">${pyq.year}</div>
+                    </div>
+                `;
+                
+                pyqGrid.appendChild(card);
+            });
+        }
+
+        function isRecentUpload(dateString) {
+            const uploadDate = new Date(dateString);
+            const now = new Date();
+            const diffDays = Math.ceil(Math.abs(now - uploadDate) / (1000 * 60 * 60 * 24));
+            return diffDays <= 7;
+        }
+
+        function openViewer(pyq) {
+            document.getElementById('pyqListScreen').classList.remove('active');
+            document.getElementById('viewerScreen').classList.add('active');
+            document.getElementById('viewerTitle').textContent = `${pyq.subject} - ${pyq.year}`;
+            
+            const container = document.getElementById('viewerContainer');
+            container.innerHTML = '';
+            
+            if (pyq.type === 'pdf') {
+                const iframe = document.createElement('iframe');
+                iframe.src = pyq.file;
+                container.appendChild(iframe);
+            } else if (pyq.type === 'images' && pyq.files) {
+                const imageViewer = document.createElement('div');
+                imageViewer.className = 'image-viewer';
+                
+                pyq.files.forEach(imgSrc => {
+                    const img = document.createElement('img');
+                    img.src = imgSrc;
+                    img.alt = `${pyq.subject} ${pyq.year}`;
+                    img.className = 'viewer-image';
+                    imageViewer.appendChild(img);
+                });
+                
+                container.appendChild(imageViewer);
+            }
+        }
+
+        function goBack() {
+            document.getElementById('pyqListScreen').classList.remove('active');
+            document.getElementById('homeScreen').classList.add('active');
+            document.getElementById('searchBar').value = '';
+        }
+
+        function closeViewer() {
+            document.getElementById('viewerScreen').classList.remove('active');
+            document.getElementById('pyqListScreen').classList.add('active');
+        }
+
+        document.getElementById('searchBar').addEventListener('input', (e) => {
+            const searchQuery = e.target.value;
+            if (document.getElementById('pyqListScreen').classList.contains('active')) {
+                displayPYQs(currentClass, searchQuery);
+            }
+        });
+    </script>
+</body>
+</html>
